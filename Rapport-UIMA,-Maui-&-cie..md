@@ -18,7 +18,7 @@ Maui n'étant pas modulaire, tout passe par deux classes intérieurement forteme
 
 La design pattern `Builder` permet de se construire une instance paramétrée aux petits oignons. L'avantage est d'ajouter un aspect sémantique à la configuration de son instance (via les `setSomething(mySmthng)`) plutôt que d'avoir à instancier une classe avec X paramètres dans son constructeur sans se tromper dans l'ordre. Ici `MauiModelBuilder` s'occupe de 16 paramètres. Donc un `Builder` est pertinent. On regrettera juste l'absence de *method chaining*.
 
-Ce `MauiModelBuilder` finalise son travail avec sa méthode `buildModel(...)` qui construit le modèle et le renvoie en tant que `MauiFilter` (et non `MauiModel`, allez savoir pourquoi :smile:). Et c'est ce dernier qui sera utilisé par le `MauiTopicExtractor`. On comprend donc que ce modèle est une ressource. Une ressource dans le concept UIMA. Et entièrement paramétrable grâce à `MauiModelBuilder`.
+Ce `MauiModelBuilder` finalise son travail avec sa méthode `buildModel(...)` qui construit le modèle et le renvoie en tant que `MauiFilter` (et non `MauiModel`, allez savoir pourquoi). Et c'est ce dernier qui sera utilisé par le `MauiTopicExtractor`. On comprend donc que ce modèle est une ressource. Une ressource dans le concept UIMA. Et entièrement paramétrable grâce à `MauiModelBuilder`.
 
 ### MauiTopicExtractor
 
