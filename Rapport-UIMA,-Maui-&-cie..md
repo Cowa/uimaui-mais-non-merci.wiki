@@ -10,4 +10,6 @@ Ce rapport fera office d'une présentation de notre solution pour intégrer Maui
 
 ## Intégration de Maui (aka *uimaui*)
 
-Nous avons intégré la fonctionnalité d'**extraction de topics**. Qui est le point essentiel de Maui. Il est important de noter que cette bibliothèque n'a pas été pensée et développée pour être modulaire. Ce qui rend l'utilisation du plus grand nombre de concepts de UIMA impossible. Sauf si on ré-écrit tout. Mais comme précisé plus haut, ce n'était pas envisageable pour respecter l'intérêt même du projet. Sinon on passe totalement à côté. 
+Nous avons intégré la fonctionnalité d'**extraction de topics**. Qui est le point essentiel de Maui. Il est important de noter que cette bibliothèque n'a pas été pensée et développée pour être modulaire. Ce qui rend l'utilisation du plus grand nombre de concepts de UIMA impossible. Sauf si on ré-écrit tout. Mais comme précisé plus haut, ce n'était pas envisageable pour respecter l'intérêt même du projet. Sinon on passe totalement à côté et on est hors-sujet.
+
+Maui n'étant pas modulaire, tout passe par deux classes intérieurement fortement couplées. Ce qui fait qu'on ne peut pas déplacer certaines briques. Ces deux classes sont: `MauiModelBuilder` et `MauiTopicExtractor`. Qui vont respectivement créer le modèle d'apprentissage et utiliser ce modèle pour extraire les topics.
