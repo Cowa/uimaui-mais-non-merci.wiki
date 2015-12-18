@@ -12,11 +12,13 @@ Ce rapport fera office d'une présentation de notre solution pour intégrer Maui
 
 Nous avons intégré la fonctionnalité d'**extraction de topics**. Qui est le point essentiel de Maui. Il est important de noter que cette bibliothèque n'a pas été pensée et développée pour être modulaire. Ce qui rend l'utilisation du plus grand nombre de concepts de UIMA impossible. Sauf si on ré-écrit tout. Mais comme précisé plus haut, ce n'était pas envisageable pour respecter l'intérêt même du projet. Sinon on passe totalement à côté et on est hors-sujet.
 
-Maui n'étant pas modulaire, tout passe par deux classes intérieurement fortement couplées. Ce qui fait qu'on ne peut pas déplacer certaines briques. Ces deux classes sont: `MauiModelBuilder` et `MauiTopicExtractor`. Qui vont respectivement créer le modèle d'apprentissage et utiliser ce modèle pour extraire les topics. Rien de bien compliquer. Nous allons maintenant voir comment ces classes ont été intégrées dans UIMA.
+Maui n'étant pas modulaire, tout passe par deux classes intérieurement fortement couplées. Ce qui fait qu'on ne peut pas déplacer certaines briques (couplage fort). Ces deux classes sont: `MauiModelBuilder` et `MauiTopicExtractor`. Qui vont respectivement créer le modèle d'apprentissage et utiliser ce modèle pour extraire les topics. Rien de bien compliquer. Nous allons maintenant voir comment ces classes ont été intégrées dans UIMA.
 
 ### MauiModelBuilder
 
 La design pattern `Builder` permet de se construire une instance paramétrée aux petits oignons. L'avantage est d'ajouter un aspect sémantique à la configuration de son instance (via les `setSomething(mySmthng)`) plutôt que d'avoir à instancier une classe avec X paramètres dans son constructeur sans se tromper dans l'ordre. Ici `MauiModelBuilder` s'occupe de 16 paramètres. Donc un `Builder` est pertinent. On regrettera juste l'absence de *method chaining*.
+
+Ce `MauiModelBuilder` finalise son travail avec sa méthode `buildModel(...)` qui construit le modèle et le renvoie en tant que `MauiFilter` (et non `MauiModel`, allez savoir pourquoi :smile:). Et c'est ce dernier qui sera utilisé par le `MauiTopicExtractor`. On comprend donc que ce modèle est une ressource. Une ressource dans le concept UIMA. Et entièrement paramétrable grâce à `MauiModelBuilder`.
 
 ### MauiTopicExtractor
 
