@@ -96,3 +96,31 @@ class MauiTopicExtractorEnhanced extends MauiTopicExtractor {
 ```
 
 Elle permet de pouvoir modifier un des attributs de l'extracteur: `topicsPerDocument`. Sans ça, on ne pourra pas extraire les topics... Car sa visibilité par défaut ne permet pas de le modifier ou d'y accéder lorsqu'on est **en dehors de son package**. C'est pour ça que cette classe se situe dans le package `com.entopix.maui.main` de Maui et non dans notre propre package. Il s'agit d'une extension à la classe d'origine. Sans rien modifier de Maui. C'est propre.
+
+### Utilisation de **uimaui**
+
+L'utilisation de notre biblothèque dans une chaîne de traitement UIMA est très simple:
+
+```java
+AnalysisEngineDescription aed = createEngineDescription(MauiTopicExtractorAnnotator.class);
+
+createDependencyAndBind(aed, MauiModelResource.PARAM_MODEL(), MauiModelResource.class, "",
+  // Parameters
+  MauiModelResource.PARAM_TRAIN_DIR(), "src/main/resources/data/term_assignment/train_fr",
+  MauiModelResource.PARAM_VOCABULARY(), "src/main/resources/data/vocabularies/agrovoc_fr.rdf.gz",
+  MauiModelResource.PARAM_FORMAT(), "skos",
+  MauiModelResource.PARAM_LANGUAGE(), "fr",
+  MauiModelResource.PARAM_ENCODING(), "UTF-8"
+);
+
+AnalysisEngine ae = createEngine(aed,
+  // Parameters
+  MauiTopicExtractorAnnotator.PARAM_TEST_DIR(), "src/main/resources/data/term_assignment/test_fr",
+  MauiTopicExtractorAnnotator.PARAM_FORMAT(), "skos",
+  MauiTopicExtractorAnnotator.PARAM_LANGUAGE(), "fr",
+  MauiTopicExtractorAnnotator.PARAM_NBOFTOPICS(), 10,
+  MauiTopicExtractorAnnotator.PARAM_VOCABULARY(), "src/main/resources/data/vocabularies/agrovoc_fr.rdf.gz"
+);
+
+ae.process(ae.newJCas());
+```
