@@ -43,5 +43,6 @@ class MauiModelResource extends SharedResourceObject {
 
 Le langage utilisé pour notre intégration de Maui est **Scala**. Il s'agit d'un langage qui se compile en ByteCode de la JVM, ce qui le rend compatible avec tout l'écosystème Java. L'intérêt par rapport à Java est d'avoir un langage moderne, avec moins de boilerplate possible et surtout fonctionnel. Comment peut-on faire du traitement de données sans `map`, et `filter` (pour ne citer que les plus utilisés) ? Les boucles `for` c'est marrant au début seulement. On en parlera un peu plus tard de l'intérêt de la programmation fonctionnelle, mais qu'en on y repense faire une chaîne de traitement en programmation fonctionnelle pure se fait très naturellement en chaînant les `map` et `filter`.
 
-### MauiTopicExtractor
+Bref, de toute façon l'utilisation de Scala dans ce projet reste très basique. Ca nous permet principalement de se débarasser de la syntaxe lourde de Java. Ce `MauiModelResource` reste simple, efficace et extrêment facile à utiliser pour l'utilisateur final. Il ne faut jamais oublier l'utilisateur final de notre projet. Ici il s'agit d'un développeur. Et un développeur veut avoir une API simple à utiliser. S'il doit lire toute une documentation pour savoir comment l'utiliser, c'est raté pour nous. Tiens ça nous rappelle UIMA ça... Qui est un très bon exemple de choses à ne pas faire.
 
+### MauiTopicExtractor
