@@ -47,7 +47,7 @@ Bref, de toute façon l'utilisation de Scala dans ce projet reste très basique.
 
 ### MauiTopicExtractor
 
-Puis viens la dernière brique qui va extraire les topics. Ce dernier a besoin d'un `MauiFilter` comme base d'apprentissage. Et il l'aura grâce à la ressource présentée précédemment. Du coup l'implémentation est triviale:
+Puis viens la dernière brique qui va extraire les topics. Ce dernier a besoin d'un `MauiFilter` comme base d'apprentissage. Et il l'aura grâce à la ressource présentée précédemment. Du coup l'implémentation est triviale, voici le squelette:
 
 ```scala
 class MauiTopicExtractorAnnotator extends JCasAnnotator_ImplBase {
@@ -79,5 +79,8 @@ class MauiTopicExtractorAnnotator extends JCasAnnotator_ImplBase {
 
     // add each topics to indexes
     extractedTopics.foreach(_.addToIndexes())
+  }
 }
 ```
+
+Ici dans un premier temps on va paramétrer notre `MauiTopicExtractor` avec tous les paramètres disponibles de notre `Analysis Engine`. Puis on va tout simplement extraire les topics via Maui. Mais le type des topics retournés ne sont pas compatible avec UIMA. C'est pour ça qu'on va les transformer vers le bon type: `Topic`. Qui ne permettra enfin de les ajouter dans les index. Et le travail est terminé!
