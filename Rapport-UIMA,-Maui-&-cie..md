@@ -99,7 +99,7 @@ Elle permet de pouvoir modifier un des attributs de l'extracteur: `topicsPerDocu
 
 ### Utilisation de **uimaui**
 
-L'utilisation de notre biblothèque dans une chaîne de traitement UIMA est très simple:
+L'utilisation de notre biblothèque dans une chaîne de traitement UIMA est très simple. Une personne ayant déjà utilisée UIMA n'aura aucun mal à s'y retrouver:
 
 ```java
 AnalysisEngineDescription aed = createEngineDescription(MauiTopicExtractorAnnotator.class);
