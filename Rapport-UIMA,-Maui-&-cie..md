@@ -83,4 +83,14 @@ class MauiTopicExtractorAnnotator extends JCasAnnotator_ImplBase {
 }
 ```
 
-Ici dans un premier temps on va paramétrer notre `MauiTopicExtractor` avec tous les paramètres disponibles de notre `Analysis Engine`. Puis on va tout simplement extraire les topics via Maui. Mais le type des topics retournés ne sont pas compatible avec UIMA. C'est pour ça qu'on va les transformer vers le bon type: `Topic`. Qui ne permettra enfin de les ajouter dans les index. Et le travail est terminé!
+Ici dans un premier temps on va paramétrer notre `MauiTopicExtractor` avec tous les paramètres disponibles de notre `Analysis Engine`. Puis on va tout simplement extraire les topics via Maui. Mais le type des topics retournés ne sont pas compatible avec UIMA. C'est pour ça qu'on va les transformer vers le bon type: `Topic`. Qui nous permettra enfin de les ajouter dans les index. Et le travail est terminé!
+
+Par contre il y a un point à préciser. Si vous avez l'oeil, vous aurez remarqué qu'on utilise pas un `MauiTopicExtractor` classique mais un `MauiTopicExtractorEnhanced`. Qu'est-ce que c'est ? Et pourquoi ? En fait, c'est très simple. Il s'agit d'une classe qu'on a du créer sinon il était **impossible d'utiliser Maui en dehors de Maui**. Voici cette classe:
+
+```scala
+package com.entopix.maui.main
+
+class MauiTopicExtractorEnhanced extends MauiTopicExtractor {
+  def setTopicsPerDocument(n: Int) = topicsPerDocument = n
+}
+```
