@@ -46,3 +46,38 @@ Le langage utilisé pour notre intégration de Maui est **Scala**. Il s'agit d'u
 Bref, de toute façon l'utilisation de Scala dans ce projet reste très basique. Ca nous permet principalement de se débarasser de la syntaxe lourde de Java. Ce `MauiModelResource` reste simple, efficace et extrêment facile à utiliser pour l'utilisateur final. Il ne faut jamais oublier l'utilisateur final lorsqu'on développe un produit. Ici il s'agit d'une bibliothèque à destination des développeurs. Et un développeur veut avoir une API simple à utiliser. S'il doit lire toute une documentation pour savoir comment l'utiliser, c'est raté.
 
 ### MauiTopicExtractor
+
+Puis viens la dernière brique qui va extraire les topics. Ce dernier a besoin d'un `MauiFilter` comme base d'apprentissage. Et il l'aura grâce à la ressource présentée précédemment. Du coup l'implémentation est triviale:
+
+```scala
+class MauiTopicExtractorAnnotator extends JCasAnnotator_ImplBase {
+  @ExternalResource(key = MauiModelResource.PARAM_MODEL)
+  var mauiModel: MauiModelResource = null
+
+  // UIMA engine parameters
+  // ...
+
+  def process(jcas: JCas): Unit = {
+    val topicExtractor = new MauiTopicExtractorEnhanced
+
+    // setting Maui topic extractor parameters
+    // ...
+
+    // extract topics with Maui
+    val topics = topicExtractor.extractTopics(DataLoader.loadTestDocuments(testDir)).asScala.toList
+
+    // transform Maui topics to our UIMA type system
+    val extractedTopics = topics.flatMap(d => d.getTopics.asScala.toList.map { t =>
+      val topic = new Topic(jcas, 0, 0)
+      topic.setTitle(t.getTitle)
+      topic.setCorrect(t.isCorrect)
+      topic.setId(t.getId)
+      topic.setProbability(t.getProbability)
+
+      topic
+    })
+
+    // add each topics to indexes
+    extractedTopics.foreach(_.addToIndexes())
+}
+```
