@@ -95,4 +95,4 @@ class MauiTopicExtractorEnhanced extends MauiTopicExtractor {
 }
 ```
 
-Elle permet de pouvoir modifier un des attributs de l'extracteur: `topicsPerDocument`. Car sa visibilité par défaut ne permet pas de le modifier ou de l'accéder lorsqu'on est **en dehors de son package**. C'est pour ça que cette classe se situe dans le package `com.entopix.maui.main` de Maui. Il s'agit d'une extension à la classe d'origine. Sans rien modifier de Maui.
+Elle permet de pouvoir modifier un des attributs de l'extracteur: `topicsPerDocument`. Sans ça, on ne pourra pas extraire les topics... Car sa visibilité par défaut ne permet pas de le modifier ou d'y accéder lorsqu'on est **en dehors de son package**. C'est pour ça que cette classe se situe dans le package `com.entopix.maui.main` de Maui et non dans notre propre package. Il s'agit d'une extension à la classe d'origine. Sans rien modifier de Maui. C'est propre.
