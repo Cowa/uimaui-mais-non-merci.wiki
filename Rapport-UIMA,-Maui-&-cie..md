@@ -94,3 +94,5 @@ class MauiTopicExtractorEnhanced extends MauiTopicExtractor {
   def setTopicsPerDocument(n: Int) = topicsPerDocument = n
 }
 ```
+
+Elle permet de pouvoir modifier un des attributs de l'extracteur: le `topicsPerDocument`. Car sa visibilité par défaut ne permet pas de le modifier lorsqu'on est **en dehors de son package**. C'est pour ça que cette classe se situe dans le package `com.entopix.maui.main` de Maui. Il s'agit d'une extension à la classe d'origine.
