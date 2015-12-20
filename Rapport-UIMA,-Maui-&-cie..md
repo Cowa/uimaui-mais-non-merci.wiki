@@ -1,6 +1,8 @@
 # UIMA, Maui & cie.
 > Retour d'expérience sur UIMA, Maui et leur mise en relation
 
+*Brice Thomas*, *Philippe Padioleau* et *Clément Thek*
+
 ## Introduction
 
 Dans le cadre d'un module, nous avons découvert UIMA. Il s'agit grosso modo d'un framework pour faire de l'analyse de documents non-structurés en suivant une approche par composants et par chaînes de traitement. L'intérêt est de bien structurer notre système en séparant clairement les tâches (aka *divide and conquer*) et d'éviter au mieux les effets de bord qu'on peut rencontrer avec la mutabilité de nos données.  
@@ -18,7 +20,28 @@ Maui n'étant pas modulaire, tout passe par deux classes intérieurement forteme
 
 La design pattern `Builder` permet de se construire une instance paramétrée aux petits oignons. L'avantage est d'ajouter un aspect sémantique à la configuration de son instance (via les `setSomething(mySmthng)`) plutôt que d'avoir à instancier une classe avec X paramètres dans son constructeur sans se tromper dans l'ordre. Ici `MauiModelBuilder` s'occupe de 16 paramètres. Donc un `Builder` est pertinent. On regrettera juste l'absence de *method chaining*.
 
-Ce `MauiModelBuilder` finalise son travail avec sa méthode `buildModel(...)` qui construit le modèle et le renvoie en tant que `MauiFilter` (et non `MauiModel`, allez savoir pourquoi). Et c'est ce dernier qui sera utilisé par le `MauiTopicExtractor`. On comprend donc que ce modèle est une ressource. Une ressource dans le concept UIMA. Et entièrement paramétrable grâce à `MauiModelBuilder`.
+Ce `MauiModelBuilder` finalise son travail avec sa méthode `buildModel(...)` qui construit le modèle et le renvoie en tant que `MauiFilter` (et non `MauiModel`, allez savoir pourquoi). Et c'est ce dernier qui sera utilisé par le `MauiTopicExtractor`. On comprend donc que ce modèle est une ressource. Une ressource dans le concept UIMA. Et entièrement paramétrable grâce à `MauiModelBuilder`. Il s'agit plus précisément d'un `SharedResourceObject`.
+
+Son implémentation est simple, voici le squelette intéressant:
+```scala
+class MauiModelResource extends SharedResourceObject {
+  var model: MauiFilter = null
+
+  // UIMA resource parameters
+  // ...
+
+  def load(aData: DataResource): Unit = {
+    ConfigurationParameterInitializer.initialize(this, aData)
+
+    // setting Maui model builder parameters
+    // ...
+
+    model = modelBuilder.buildModel(DataLoader.loadTestDocuments(modelBuilder.inputDirectoryName))
+  }
+}
+```
+
+Le langage utilisé pour notre intégration de Maui est **Scala**. Il s'agit d'un langage qui se compile en ByteCode de la JVM, ce qui le rend compatible avec tout l'écosystème Java. L'intérêt par rapport à Java est d'avoir un langage moderne, avec moins de boilerplate possible et surtout fonctionnel. Comment peut-on faire du traitement de données sans `map`, et `filter` (pour ne citer que les plus utilisés) ? Les boucles `for` c'est marrant au début seulement. On en parlera un peu plus tard de l'intérêt de la programmation fonctionnelle, mais qu'en on y repense faire une chaîne de traitement en programmation fonctionnelle pure se fait très naturellement en chaînant les `map` et `filter`.
 
 ### MauiTopicExtractor
 
