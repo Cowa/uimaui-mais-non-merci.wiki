@@ -124,3 +124,19 @@ AnalysisEngine ae = createEngine(aed,
 
 ae.process(ae.newJCas());
 ```
+
+On ne peut pas faire plus simple. Sauf si on se passe de UIMA bien sûr.
+
+### Run & build
+
+Oublions Maven et son `pom.xml` de l'enfer. Nous utilisons ici [sbt](http://www.scala-sbt.org/). Allez sur le site pour l'installer si ce n'est pas déjà le cas.
+
+Une fois installé, vous pouvez tester si ça fonctionne grâce à un `main` prévu pour cet effet:
+
+`sbt "runMain Main"`
+
+C'est tout.
+
+
+
+
