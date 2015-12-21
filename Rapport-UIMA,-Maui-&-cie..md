@@ -152,7 +152,21 @@ Mais quoi utiliser à la place de UIMA pour faire des chaînes de traitements ? 
 Pas besoin d'un framework pour faire des chaînes de traitements efficaces et extensibles. Du pure fonctionnelle le fait naturellement:
 
 ```scala
+val myText = "Hello Mr. Ysolva"
 val namedEntities = tokenize(myText).map(_.toLowerCase).filter(isNamedEntity)
 ```
 
-Ici c'est un exemple simple, mais qui est une chaîne de traitement qui fait le travail demandé. Avec UIMA il aurait fallut une bonne cinquantaine de lignes et une heure pour faire ça (pour quelqu'un découvrant UIMA). Ici chaque `map`, `filter`, `reduce` et autres sont des AE en quelques sortes. Mais bien plus flexible et donc puissante.
+Ici c'est un exemple simple, mais qui est une chaîne de traitement qui fait le travail demandé. Avec UIMA il aurait fallut une bonne cinquantaine de lignes et une heure pour faire ça (pour quelqu'un découvrant UIMA). Ici chaque `map`, `filter`, `reduce` et autres sont des AE en quelques sortes. Mais bien plus flexibles et facilement testables car ce sont des fonctions pures.
+
+Maintenant... ça serait bien d'être distribué.
+
+### Spark
+
+Reprenons l'exemple ci-dessus. Avec [Apache Spark](http://spark.apache.org/) c'est exactement le même code pour la logique.
+
+```scala
+val myText = spark.textFile("myFile.txt")
+val namedEntities = tokenize(myText).map(_.toLowerCase).filter(isNamedEntity)
+```
+
+Et une fois le programme lancé, il sera exécuté dans votre cluster. Simple. Et très efficace: "[Spark] Run programs up to 100x faster than Hadoop MapReduce in memory, or 10x faster on disk".
