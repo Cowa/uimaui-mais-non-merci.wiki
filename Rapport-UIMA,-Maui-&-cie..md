@@ -142,3 +142,8 @@ C'est tout.
 Soyons francs, si on est amené à utiliser UIMA aujourd'hui, ça sera pour maintenir du code legacy. L'API n'est pas intuitive, il faut constamment regarder la documentation. Mais le problème c'est que la documentation n'est que technique... à savoir la JavaDoc. Et les recherches sur Internet amènent souvent à très peu de résultats. Et ce n'est pas surprenant finalement. Heureusement il y a uimaFIT qui tente de régler les problèmes les plus embêtants. Mais l'existence même de uimaFIT prouve les erreurs de conception de UIMA. Et de toute façon, ça reste pénible à utiliser. Il y aurait beaucoup de défauts à pointer du doigts, mais ça serait perdre du temps.
 
 Cependant certains concepts de UIMA sont intéressants à prendre: CAS, Analysis Engine et Pipeline. Le principe de créer des pipelines en chaînant des AE est plutôt sympa. Mais l'API gâche tout... Une personne voulant faire une simple chaîne de traitement toute bête va se retrouver à se perdre dans UIMA. Dommage.
+
+## Bye bye UIMA
+
+Mais quoi utiliser à la place de UIMA pour faire des chaînes de traitements ? Tout va dépendre du besoin, notamment si on veut du distribué (chose non-native dans UIMA... la honte).
+
