@@ -137,6 +137,6 @@ Une fois installé, vous pouvez tester si ça fonctionne grâce à un `main` pr�
 
 C'est tout.
 
+## Retour d'expérience sur UIMA
 
-
-
+Soyons francs, si on est amené à utiliser UIMA aujourd'hui, ça sera pour maintenir du code legacy. UIMA était certainement bien à l'époque mais maintenant non merci.
