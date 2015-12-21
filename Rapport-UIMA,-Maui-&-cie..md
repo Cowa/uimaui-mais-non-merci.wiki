@@ -139,11 +139,20 @@ C'est tout.
 
 ## Retour d'expérience sur UIMA
 
-Soyons francs, si on est amené à utiliser UIMA aujourd'hui, ça sera pour maintenir du code legacy. L'API n'est pas intuitive, il faut constamment regarder la documentation. Mais le problème c'est que la documentation n'est que technique... à savoir la JavaDoc. Et les recherches sur Internet amènent souvent à très peu de résultats. Et ce n'est pas surprenant finalement. Heureusement il y a uimaFIT qui tente de régler les problèmes les plus embêtants. Mais l'existence même de uimaFIT prouve les erreurs de conception de UIMA. Et de toute façon, ça reste pénible à utiliser. Il y aurait beaucoup de défauts à pointer du doigts, mais ça serait perdre du temps.
+Soyons francs, si on est amené à utiliser UIMA aujourd'hui, ça sera pour maintenir du code legacy. L'API n'est pas intuitive et mal pensée, il faut constamment regarder la documentation. Mais le problème c'est que la documentation n'est que technique... à savoir la JavaDoc. Et les recherches sur Internet amènent souvent à très peu de résultats. Et ce n'est pas surprenant finalement. Heureusement il y a uimaFIT qui tente de régler les problèmes les plus embêtants. Mais l'existence même de uimaFIT prouve les erreurs de conception de UIMA. Et de toute façon, ça reste pénible à utiliser. Il y aurait beaucoup de défauts à pointer du doigts, mais ça serait perdre du temps.
 
 Cependant certains concepts de UIMA sont intéressants à prendre: CAS, Analysis Engine et Pipeline. Le principe de créer des pipelines en chaînant des AE est plutôt sympa. Mais l'API gâche tout... Une personne voulant faire une simple chaîne de traitement toute bête va se retrouver à se perdre dans UIMA. Dommage.
 
-## Bye bye UIMA
+## UIMA, what else?
 
 Mais quoi utiliser à la place de UIMA pour faire des chaînes de traitements ? Tout va dépendre du besoin, notamment si on veut du distribué (chose non-native dans UIMA... la honte).
 
+### Pure fonctionnelle
+
+Pas besoin d'un framework pour faire des chaînes de traitements efficaces et extensibles. Du pure fonctionnelle le fait naturellement:
+
+```scala
+val namedEntities = tokenize(myText).map(_.toLowerCase).filter(isNamedEntity)
+```
+
+Ici c'est un exemple simple, mais qui est une chaîne de traitement qui fait le travail demandé. Avec UIMA il aurait fallut une bonne cinquantaine de lignes et une heure pour faire ça (pour quelqu'un découvrant UIMA). Ici chaque `map`, `filter`, `reduce` et autres sont des AE en quelques sortes. Mais bien plus flexible et donc puissante.
