@@ -162,12 +162,24 @@ Maintenant... ça serait bien d'être distribué.
 
 ### Spark
 
-Reprenons l'exemple ci-dessus. Avec [Apache Spark](http://spark.apache.org/) c'est exactement le même code pour la logique.
+Reprenons l'exemple ci-dessus. Avec [Apache Spark](http://spark.apache.org/) c'est le même code. Il y a juste la source qui change.
 
 ```scala
 val myText = spark.textFile("myFile.txt")
 val namedEntities = tokenize(myText).map(_.toLowerCase).filter(isNamedEntity)
 ```
 
-Et une fois le programme lancé, il sera exécuté dans votre cluster. Simple. Et très efficace:
+Et une fois le programme lancé, il sera exécuté dans votre cluster. Simple. Et très efficace.
 > [Spark] Run programs up to 100x faster than Hadoop MapReduce in memory, or 10x faster on disk.
+
+### leafy
+
+Il s'agit d'un *POC* (Proof Of Concept) par l'un des membres de notre équipe. L'idée était de reprendre le principe général de UIMA mais de le moderniser, le rendre concurrentiel et distribué. Le tout par défaut. Le dépôt se trouve [ici](https://github.com/Cowa/leafy). Son objectif est de créer des chaînes de traitements (des *flows*) efficaces avec un système d'embranchements et de fusions.
+
+En images les possibilités actuellement faisables avec **leafy**:
+
+![branches](https://cloud.githubusercontent.com/assets/1422403/10395262/3f9e605c-6e9c-11e5-88fc-35372e79d3ea.png)
+
+![merged](https://cloud.githubusercontent.com/assets/1422403/10395266/47579a2a-6e9c-11e5-85fd-c5cfef152d92.png)
+
+
