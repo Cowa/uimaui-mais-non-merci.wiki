@@ -174,12 +174,7 @@ Et une fois le programme lancé, il sera exécuté dans votre cluster. Simple. E
 
 ### leafy
 
-Il s'agit d'un *POC* (Proof Of Concept) par l'un des membres de notre équipe. L'idée était de reprendre le principe général de UIMA mais de le moderniser, le rendre concurrentiel et distribué. Le tout par défaut. Le dépôt se trouve [ici](https://github.com/Cowa/leafy). Son objectif est de créer des chaînes de traitements (des *flows*) efficaces avec un système d'embranchements et de fusions.
+Il s'agit d'un *POC* (Proof Of Concept) par l'un des membres de notre équipe. L'idée était de reprendre le principe général de UIMA mais de le moderniser, le rendre concurrentiel et distribué. Le tout par défaut. Le dépôt se trouve [ici](https://github.com/Cowa/leafy). Son objectif est de créer des chaînes de traitements (des *flows*) efficaces avec un système d'embranchements et de fusions. Vous trouverez dans le README du dépôt tout ce qu'il faut savoir pour comprendre et utiliser ce petit prototype.
 
-En images les possibilités actuellement faisables avec **leafy**:
-
-![branches](https://cloud.githubusercontent.com/assets/1422403/10395262/3f9e605c-6e9c-11e5-88fc-35372e79d3ea.png)
-
-![merged](https://cloud.githubusercontent.com/assets/1422403/10395266/47579a2a-6e9c-11e5-85fd-c5cfef152d92.png)
-
+Son API est extrêmement simple. En 3 minutes à peine on peut se créer une chaîne de traitement. Cette bibliothèque tire sa force du concurrentiel et du distribué grâce à Scala et à Akka.
 
