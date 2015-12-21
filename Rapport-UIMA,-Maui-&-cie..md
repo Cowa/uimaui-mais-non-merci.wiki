@@ -169,4 +169,5 @@ val myText = spark.textFile("myFile.txt")
 val namedEntities = tokenize(myText).map(_.toLowerCase).filter(isNamedEntity)
 ```
 
-Et une fois le programme lancé, il sera exécuté dans votre cluster. Simple. Et très efficace: "[Spark] Run programs up to 100x faster than Hadoop MapReduce in memory, or 10x faster on disk".
+Et une fois le programme lancé, il sera exécuté dans votre cluster. Simple. Et très efficace:
+> [Spark] Run programs up to 100x faster than Hadoop MapReduce in memory, or 10x faster on disk.
