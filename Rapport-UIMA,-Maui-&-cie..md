@@ -8,7 +8,7 @@
 Dans le cadre d'un module, nous avons découvert UIMA. Il s'agit grosso modo d'un framework pour faire de l'analyse de documents non-structurés en suivant une approche par composants et par chaînes de traitement. L'intérêt est de bien structurer notre système en séparant clairement les tâches (aka *divide and conquer*) et d'éviter au mieux les effets de bord qu'on peut rencontrer avec la mutabilité de nos données.  
 Après avoir manipulé tant bien que mal UIMA, nous avons eu à y intégrer une bibliothèque: Maui. L'idée était de pouvoir utiliser Maui dans une chaîne de traitement UIMA. Et intégrer une bibliothèque signifie **respecter** entièrement celle-ci. Et donc ne pas à avoir à la modifier ou à la ré-écrire. Sinon on intègre rien de la bibliothèque. Question de point de vue.
 
-Ce rapport fera office d'une présentation de notre solution pour intégrer Maui dans UIMA. On détaillera tous les points importants pour comprendre notre travail et savoir comment l'utiliser. Nous ferons également un retour d'expérience sur UIMA où nous verrons que malgré ses concepts simples, tout est implémentés de façon compliquée (*please [KISS](https://fr.wikipedia.org/wiki/Principe_KISS)!*) rendant l'expérience développeur mauvaise. Puis pour terminer, deux parties plus fun et libre sur un aperçu des solutions **modernes** qui peuvent remplacer UIMA et, en bonus rapide, sur l'importance de la **programmation fonctionnelle** et de l'**immutabilité** dans le traitement des données (et donc dans le TAL).
+Ce rapport fera office d'une présentation de notre solution pour intégrer Maui dans UIMA. On détaillera tous les points importants pour comprendre notre travail et savoir comment l'utiliser. Nous ferons également un retour d'expérience sur UIMA où nous verrons que malgré ses concepts simples, tout est implémentés de façon compliquée (*please [KISS](https://fr.wikipedia.org/wiki/Principe_KISS)!*) rendant l'expérience développeur mauvaise. Puis pour terminer, une partie sur un très rapide aperçu des solutions **modernes** qui peuvent remplacer UIMA.
 
 ## Intégration de Maui (*uimaui*)
 
@@ -180,3 +180,11 @@ Son API est extrêmement simple. En 3 minutes à peine on peut se créer une cha
 
 Et pour la petite anecdote, il fut implémenté après le second TP sur UIMA. Car, citation:  
 > UIMA, c'est trop moche.
+
+## Conclusion
+
+Intégrer une bibliothèque existante est toujours une bonne expérience à prendre. Ça nous apprend à travailler avec des contraintes et à faire des compromis. En informatique tout est un compromis (aka *trade off**). Tout est question de temps et d'argents.
+
+Les concepts de UIMA sont intéressants et à garder dans l'esprit. Mais seulement les concepts, pas ses implémentations.
+
+Et puis, dans un Master qui est dans du traitement des données sans arrêt, c'est vraiment dommage de passer à côté de **Spark** (ou autre dans le traitement du big data) ou plus généralement de la programmation fonctionnelle.
