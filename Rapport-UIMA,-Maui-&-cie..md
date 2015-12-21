@@ -178,3 +178,4 @@ Il s'agit d'un *POC* (Proof Of Concept) par l'un des membres de notre équipe. L
 
 Son API est extrêmement simple. En 3 minutes à peine on peut se créer une chaîne de traitement. Cette bibliothèque tire sa force du concurrentiel et du distribué grâce à Scala et à Akka.
 
+Et pour la petite anecdote, il fut implémenté après le second TP sur UIMA.
