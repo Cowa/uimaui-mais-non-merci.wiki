@@ -183,7 +183,7 @@ Et pour la petite anecdote, il fut implémenté après le second TP sur UIMA. Ca
 
 ## Conclusion
 
-Intégrer une bibliothèque existante est toujours une bonne expérience à prendre. Ça nous apprend à travailler avec des contraintes et à faire des compromis. En informatique, tout est une histoire de compromis (aka *trade off**). Tout est question de temps et d'argents.
+Intégrer une bibliothèque existante est toujours une bonne expérience à prendre. Ça nous apprend à travailler avec des contraintes et à faire des compromis. En informatique, tout est une histoire de compromis (aka *trade off*). Tout est question de temps et d'argents.
 
 Les concepts de UIMA sont intéressants et à garder dans l'esprit. Mais seulement les concepts, pas ses implémentations.
 
